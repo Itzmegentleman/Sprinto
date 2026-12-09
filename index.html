@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixing Sprinto's Post-Renewal Cliff | Business Intelligence Case Study</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0C7B75',
+              dark: '#095E59',
+              light: '#F0FDFA',
+              border: '#99F6E4',
+              muted: '#4B9B96',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base editorial typography and clean pure-white surface styling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #111827;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbar for wide tables on mobile */
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #F9FAFB;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 3px;
+    }
+    /* Floating SVG tooltip */
+    #chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      background: #111827;
+      color: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.14);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 240px;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans selection:bg-brand-light selection:text-brand">
+
+  <!-- Interactive Chart Tooltip -->
+  <div id="chart-tooltip" role="tooltip"></div>
+
+  <!-- Minimal Top Editorial Bar -->
+  <header class="border-b border-gray-200 bg-white sticky top-0 z-30">
+    <div class="max-w-[940px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-gray-700 truncate">
+        
+        <span class="truncate">Business Intelligence Case Study</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-gray-600">
+        <a href="#executive-summary" class="hover:text-brand transition-colors">Summary</a>
+        <a href="#financial-performance" class="hover:text-brand transition-colors">Financials</a>
+        <a href="#comparison-matrix" class="hover:text-brand transition-colors">Pricing &amp; Matrix</a>
+        <a href="#trends-patterns" class="hover:text-brand transition-colors">G2 Evidence</a>
+        <a href="#business-impact" class="hover:text-brand transition-colors">ROI Model</a>
+      </nav>
+      <div class="text-xs text-gray-500 shrink-0">
+        By <span class="font-semibold text-gray-900">Manoj Kumar G</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editorial Article Container -->
+  <main class="max-w-[940px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Article Title Header (Clean Editorial Style, No Decorative Banner) -->
+    <div class="border-b border-gray-200 pb-8 mb-10">
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight mb-4">
+        Fixing Sprinto’s Post-Renewal Cliff: Retention Economics, Support Gaps, and Operating Loss Reduction
+      </h1>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-6">
+        Sprinto more than doubled its standalone Indian revenue to ₹64.4 Cr and reported ₹110.8 Cr in group revenue in FY25 while helping startups pass their first security audits. Yet verified G2 customer reviews and statutory filings reveal post-renewal support drops, pricing friction, and heavy operating losses that threaten Year-2 retention.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-gray-500 pt-4 border-t border-gray-100">
+        <div><span class="font-medium text-gray-800">Author:</span> Manoj Kumar G</div>
+        <div><span class="font-medium text-gray-800">Audit Date:</span> December 7, 2026</div>
+        <div>
+          <span class="font-medium text-gray-800">Primary &amp; Secondary Sources:</span>
+          <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">Inc42 (MCA)</a>,
+          <a href="https://www.tofler.in/sprinto-technology-private-limited/company/U72200KA2019PTC129157" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">Tofler</a>,
+          <a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">G2 Reviews</a>,
+          <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">AWS Marketplace</a>,
+          <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">Vendr</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verification Badge Legend -->
+    <div class="mb-10 p-4 rounded-lg border border-gray-200 bg-gray-50 flex flex-wrap items-center gap-3 text-xs">
+      <span class="font-semibold text-gray-900 mr-1">Evidence Tag Key:</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-brand-light text-brand border border-brand-border">Verified</span>
+      <span class="text-gray-600 mr-2">Direct primary source (AWS, G2, Sprinto)</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-white text-gray-800 border border-gray-300">Secondary Source</span>
+      <span class="text-gray-600 mr-2">Third-party registry/aggregator (Inc42, Tofler, Vendr, Tracxn, Dealroom, Scrutineer)</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-gray-200 text-gray-800">Model Assumption</span>
+      <span class="text-gray-600 mr-2">Analyst cohort input / scenario</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold bg-white text-gray-500 border border-dashed border-gray-400">Unverified</span>
+      <span class="text-gray-600">Not publicly disclosed</span>
+    </div>
+
+    <!-- SECTION 1: INTRODUCTION -->
+    <section id="introduction" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">1. Introduction</h2>
+      <p class="text-gray-700 mb-4">
+        Sprinto is a fast-growing B2B security compliance automation company operating across Bengaluru and San Francisco
+        (<a href="https://sprinto.com/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Sprinto Official Website</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+        In FY25, its Indian operating subsidiary more than doubled standalone revenue (+134.15% YoY) to <strong>₹64.4 Cr</strong>, while group-level revenue reached <strong>₹110.8 Cr</strong> (+130.3% YoY)
+        (<a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 Financials</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>).
+      </p>
+      <p class="text-gray-700">
+        At the same time, Sprinto recorded substantial accounting losses: <strong>₹58.7 Cr</strong> standalone net loss in India and <strong>₹54.7 Cr</strong> consolidated group net loss in FY25
+        (<a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 Company Summary</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>).
+        Verified G2 reviews show that while customers praise Year-1 onboarding, several multi-year users report service drops and renewal cost friction after their first year
+        (<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+      </p>
+    </section>
+
+    <!-- SECTION 2: EXECUTIVE SUMMARY -->
+    <section id="executive-summary" class="mb-12 bg-gray-50 border border-gray-200 rounded-lg p-6 sm:p-7">
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900 mb-4">2. Executive Summary</h2>
+      <div class="space-y-3 text-sm sm:text-base text-gray-700">
+        <div class="flex items-start gap-3">
+          <span class="font-bold text-brand mt-0.5">01.</span>
+          <p><strong class="text-gray-900">The Core Problem:</strong> Sprinto wins initial deals with entry list pricing starting at $9,500/year ($7,500 platform + $2,000 first framework on <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS Marketplace</a>, accessed Dec 9, 2026; <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>) and structured onboarding. Multi-year G2 reviewers report that post-renewal support responsiveness and accountability drop while renewal costs rise (<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a>, accessed Dec 9, 2026; <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="font-bold text-brand mt-0.5">02.</span>
+          <p><strong class="text-gray-900">Why Retention Controls Losses:</strong> Sprinto’s Indian subsidiary spent ₹123.0 Cr against ₹64.4 Cr in revenue in FY25 (a 1.91x expense-to-revenue ratio and -91.1% net profit margin; <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 Financials</a>, accessed Dec 9, 2026; <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>). Retaining and expanding renewing customers avoids high replacement sales costs.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="font-bold text-brand mt-0.5">03.</span>
+          <p><strong class="text-gray-900">Three-Part Operational Fix:</strong> Establish a 14-person Bengaluru US-overlap support shift (6:30 PM – 3:30 AM IST = 8:00 AM – 5:00 PM EST / 9:00 AM – 6:00 PM EDT), introduce transparent renewal price caps and multi-framework bundles, and resolve documented <code>Dr. Sprinto</code> telemetry and Microsoft Sentinel/Defender integration gaps (<span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption</span>).</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="font-bold text-brand mt-0.5">04.</span>
+          <p><strong class="text-gray-900">Modeled Financial Impact:</strong> Across an illustrative cohort of 1,000 renewing customers ($14,500 ACV = $14.50M base pool), spending $220,000/year on US-hours support coverage lifts Net Dollar Retention from 104.0% to 118.0% in the Base Case—adding <strong>+$2.03M</strong> in recurring revenue and <strong>+$1.51M</strong> in net annual gross profit after pod costs (<span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption</span>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ABOUT THE BUSINESS -->
+    <section id="about-business" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">3. About the Business</h2>
+      <p class="text-gray-700 mb-4">
+        Sprinto was founded by <strong>Girish Redekar</strong> and <strong>Raghuveer Kancherla</strong>, who previously co-founded and sold recruiting software company Recruiterbox in 2018
+        (<a href="https://sprinto.com/blog/sprinto-series-b/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Sprinto Series B Announcement</a>, Apr 2024, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+        Sprinto automates security compliance monitoring across cloud environments for frameworks such as <strong>SOC 2</strong>, <strong>ISO 27001</strong>, <strong>GDPR</strong>, <strong>HIPAA</strong>, and <strong>ISO 42001</strong>
+        (<a href="https://sprinto.com/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Sprinto Website</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+      </p>
+
+      <!-- Clean Corporate Structure & Funding Summary Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="border border-gray-200 rounded-lg p-4 bg-white">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">Dual Corporate Structure &amp; Headcount</span>
+            <span class="px-1.5 py-0.5 text-[11px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>
+          </div>
+          <p class="text-sm text-gray-800 space-y-1.5">
+            <span class="block"><strong>US Parent (Sprinto Inc.):</strong> Delaware-incorporated commercial entity in San Francisco; does not file public GAAP financial statements (<span class="px-1 py-0.2 text-[10px] font-semibold bg-white text-gray-500 border border-dashed border-gray-400 rounded">Unverified</span>).</span>
+            <span class="block"><strong>India Subsidiary:</strong> <code>Sprinto Technology Private Limited</code> (CIN: <code>U72200KA2019PTC129157</code>, incorporated Oct 30, 2019 in Bengaluru; <a href="https://www.tofler.in/sprinto-technology-private-limited/company/U72200KA2019PTC129157" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tofler</a>, updated Nov 8, 2026, accessed Dec 9, 2026).</span>
+            <span class="block"><strong>Estimated Workforce:</strong> Sprinto does not publish official headcount (<span class="px-1 py-0.2 text-[10px] font-semibold bg-white text-gray-500 border border-dashed border-gray-400 rounded">Unverified</span>). Third-party trackers report <strong>238</strong> (<a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42</a>), <strong>297</strong> as of May 1, 2026 (<a href="https://tracxn.com/d/companies/sprinto/__28cXVwdmMmYno3gdsXj_b68R3P55iXnIYSP01NcdeZ8" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tracxn</a>), and <strong>439</strong> with ~91% estimated in India and ~5.4% in the US (<a href="https://dealroom.co/companies/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Dealroom</a>, accessed Dec 9, 2026).</span>
+          </p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-white">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">Capital &amp; Shareholding Structure</span>
+            <span class="px-1.5 py-0.5 text-[11px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>
+          </div>
+          <p class="text-sm text-gray-800 space-y-1.5">
+            <span class="block"><strong>Total Equity Raised (~$31.5M):</strong> Seed ($1.5M, Dec 2019/Jan 2020, Blume Ventures), Series A ($10M, Feb 2022, Elevation Capital, Accel, Blume), and Series B ($20M, Apr 2024 led by Accel, Elevation, and Blume; <a href="https://sprinto.com/blog/sprinto-series-b/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Sprinto Blog</a> &amp; <a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42</a>, accessed Dec 9, 2026).</span>
+            <span class="block"><strong>India Entity Shareholding:</strong> Institutional funds hold <strong>50.37%–50.38%</strong>, co-founders hold <strong>42.02%–42.03%</strong>, ESOP pool holds <strong>7.58%</strong>, and angels hold <strong>0.02%</strong> (<a href="https://tracxn.com/d/companies/sprinto/__28cXVwdmMmYno3gdsXj_b68R3P55iXnIYSP01NcdeZ8" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tracxn</a> &amp; <a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42</a>, accessed Dec 9, 2026).</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BUSINESS PROBLEM -->
+    <section id="business-problem" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">4. Business Problem: Post-Renewal Friction &amp; Operating Losses</h2>
+      <p class="text-gray-700 mb-4">
+        Public G2 customer reviews show a contrast between initial onboarding and ongoing multi-year ownership. While Sprinto maintains a strong overall G2 rating across 1,690+ reviews—with 151 mentions praising responsive support and 76 praising smooth onboarding—recent multi-year reviewers describe sharp post-renewal dissatisfaction
+        (<a href="https://www.g2.com/products/sprinto-inc/reviews?qs=pros-and-cons" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Pros &amp; Cons</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+      </p>
+      <p class="text-gray-700 mb-4">
+        Specifically, a verified multi-year G2 reviewer rated Sprinto <strong>0.5/5</strong> under the title <em>"From 10/10 to 1/10 &rarr; A serious failure in service and accountability,"</em> citing poor escalation ownership after renewal terms were locked in. Another multi-year reviewer rated Sprinto <strong>1.5/5</strong> (<em>"After the first year of using Sprinto, our overall impression has become worse"</em>), citing rising renewal costs alongside missing Microsoft Sentinel and Microsoft Defender for Cloud integrations and <code>Dr. Sprinto</code> desktop agent telemetry failures
+        (<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a>, accessed Dec 9, 2026;
+        <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+      </p>
+      <div class="border-l-4 border-brand bg-brand-light px-4 py-3 rounded-r-lg text-sm text-gray-800">
+        <strong>Core Analytical Question:</strong> How can Sprinto fix post-renewal support coverage, renewal pricing transparency, and documented endpoint/Microsoft gaps to protect Net Dollar Retention (NDR) and narrow its ₹58.7 Cr India standalone / ₹54.7 Cr group net loss?
+      </div>
+    </section>
+
+    <!-- SECTION 5: OBJECTIVES -->
+    <section id="objectives" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">5. Objectives of the Analysis</h2>
+      <ul class="list-disc pl-5 space-y-2 text-gray-700">
+        <li><strong>Separate statutory entity financials:</strong> Distinguish India standalone MCA-derived figures (<code>Sprinto Technology Pvt Ltd</code>) from group consolidated figures without mixing accounting scopes or inventing cash flow metrics.</li>
+        <li><strong>Audit pricing &amp; customer evidence:</strong> Compare public AWS Marketplace list pricing against Vendr contract benchmarks accurately, and analyze verified G2 praise and complaint counts.</li>
+        <li><strong>Build a transparent retention model:</strong> Define explicit cohort assumptions and exact Net Dollar Retention (NDR) math to test how US-hours support coverage and renewal guardrails impact recurring revenue and gross profit.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 6: DATA OVERVIEW -->
+    <section id="data-overview" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">6. Data Overview &amp; Verification Registry</h2>
+      <p class="text-gray-700 mb-4">
+        Every figure in this report is classified into one of four evidence tiers. Where raw filings sit behind paid government portals or internal SaaS metrics are private, the table below states the exact source and access date (December 9, 2026).
+      </p>
+      <div class="overflow-x-auto table-scroll border border-gray-200 rounded-lg">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-gray-600">
+              <th class="py-3 px-4">Data Category</th>
+              <th class="py-3 px-4">Source &amp; Access Date</th>
+              <th class="py-3 px-4">Exact Figures Used</th>
+              <th class="py-3 px-4">Status Badge</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-gray-700">
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">India Standalone Financials</td>
+              <td class="py-3 px-4">
+                <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 Financials</a> &amp;
+                <a href="https://www.tofler.in/sprinto-technology-private-limited/company/U72200KA2019PTC129157" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tofler</a> (Accessed Dec 9, 2026)
+              </td>
+              <td class="py-3 px-4">FY24 &amp; FY25 Revenue (₹27.5 Cr &rarr; ₹64.4 Cr), FY25 Expenses (₹123.0 Cr), FY24 &amp; FY25 Net Loss (₹70.1 Cr &rarr; ₹58.7 Cr), FY25 Assets (₹136.5 Cr)</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Group Consolidated Summary</td>
+              <td class="py-3 px-4">
+                <a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 Company Profile</a> (Accessed Dec 9, 2026)
+              </td>
+              <td class="py-3 px-4">FY24 &amp; FY25 Consolidated Revenue (₹48.1 Cr &rarr; ₹110.8 Cr), FY25 Consolidated Net Loss (₹54.7 Cr); US parent GAAP filings are private</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Customer Reviews &amp; Theme Counts</td>
+              <td class="py-3 px-4">
+                <a href="https://www.g2.com/products/sprinto-inc/reviews?qs=pros-and-cons" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Verified Reviews</a> (Accessed Dec 9, 2026)
+              </td>
+              <td class="py-3 px-4">1,690+ reviews; praise &amp; complaint mention counts; verbatim multi-year post-renewal downgrades (0.5/5 and 1.5/5) &amp; bug reports</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Entry List Pricing</td>
+              <td class="py-3 px-4">
+                <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS Marketplace Listing</a> (Accessed Dec 9, 2026)
+              </td>
+              <td class="py-3 px-4">Starter Platform at $7,500/yr (up to 100 employees) + $2,000/yr per framework ($9,500/yr 1-framework floor)</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Contract Benchmarks</td>
+              <td class="py-3 px-4">
+                <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a> &amp;
+                <a href="https://scrutineer.ai/blog/sprinto-pricing" target="_blank" rel="noopener noreferrer" class="text-brand underline">Scrutineer</a> (Accessed Dec 9, 2026)
+              </td>
+              <td class="py-3 px-4">Vendr median contract value $15,000/yr (observed range $13,167–$16,000/yr); Scrutineer 4-framework list calculation ($15,500/yr)</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Workforce &amp; Cap Table</td>
+              <td class="py-3 px-4">
+                <a href="https://tracxn.com/d/companies/sprinto/__28cXVwdmMmYno3gdsXj_b68R3P55iXnIYSP01NcdeZ8" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tracxn</a> &amp;
+                <a href="https://dealroom.co/companies/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Dealroom</a> (Accessed Dec 9, 2026)
+              </td>
+              <td class="py-3 px-4">Estimated staff (238 Inc42 / 297 Tracxn / 439 Dealroom); India entity cap table (Funds 50.37%, Founders 42.03%, ESOP 7.58%)</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Turnaround Cohort Model</td>
+              <td class="py-3 px-4">Analyst Model (Manoj Kumar G, Dec 9, 2026)</td>
+              <td class="py-3 px-4">1,000-customer cohort, $14,500 ACV, 85% baseline retention, 85% gross margin, $220K support pod cost, and scenario targets</td>
+              <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-xs font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: DATA CLEANING, PREPARATION & EXPLICIT MODEL ASSUMPTIONS -->
+    <section id="data-preparation" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">7. Data Cleaning, Time-Zone Corrections &amp; Model Assumptions</h2>
+      <p class="text-gray-700 mb-4">
+        Four methodological corrections were enforced during this audit to eliminate mixed accounting scopes, unsupported metrics, and time-zone errors:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-sm">
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="font-semibold text-gray-900 mb-1">1. India Standalone vs. Consolidated Separation</div>
+          <p class="text-gray-600">Kept India standalone MCA figures (₹64.4 Cr revenue; ₹58.7 Cr net loss) separate from consolidated group figures (₹110.8 Cr revenue; ₹54.7 Cr net loss). Removed "burn multiple" and "cash burn runway" claims because full cash flow statements are not publicly disclosed (<span class="px-1 py-0.2 text-[10px] font-semibold bg-white text-gray-500 border border-dashed border-gray-400 rounded">Unverified</span>).</p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="font-semibold text-gray-900 mb-1">2. Cross-Sectional Pricing Clarification</div>
+          <p class="text-gray-600">AWS entry pricing ($9,500/yr for &le;100 staff, 1 framework) and Vendr median contract value ($15,000/yr) reflect different deal sizes across buyers, not proof that a single customer’s invoice doubled in Year 2.</p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="font-semibold text-gray-900 mb-1">3. Exact IST &harr; US Eastern Time Conversion</div>
+          <p class="text-gray-600">IST is UTC+5:30. A Bengaluru shift of <strong>6:30 PM to 3:30 AM IST</strong> equals <strong>8:00 AM to 5:00 PM EST</strong> (UTC-5:00 winter) or <strong>9:00 AM to 6:00 PM EDT</strong> (UTC-4:00 summer). A ticket filed at 3:00 PM EST arrives at 1:30 AM IST next day (12:30 AM IST during EDT).</p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="font-semibold text-gray-900 mb-1">4. Removal of Unverified Internal Product Limits</div>
+          <p class="text-gray-600">Removed unverified claims about specific plan caps (such as "20 AI questionnaires" or "24-hour polling vs. 15-minute webhooks"), retaining only publicly documented G2 reviewer observations.</p>
+        </div>
+      </div>
+
+      <!-- Explicit Model Assumptions & NDR Formula Box -->
+      <div class="border border-gray-200 rounded-lg p-5 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-gray-900">Explicit Model Assumptions &amp; Net Dollar Retention (NDR) Formula</h3>
+          <span class="px-2 py-0.5 text-xs font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption</span>
+        </div>
+        <div class="p-3 mb-4 rounded bg-gray-50 border border-gray-200 text-xs sm:text-sm text-gray-800 font-mono">
+          NDR (%) = [ (Starting ARR &minus; Churned &amp; Contraction ARR + Expansion ARR) &divide; Starting ARR ] &times; 100 = Gross Retention (%) + Expansion Rate (%)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-gray-700">
+          <div><strong class="text-gray-900">Starting Cohort Size:</strong> 1,000 renewing accounts (illustrative subset of 3,000+ customer base).</div>
+          <div><strong class="text-gray-900">Average Renewing ACV:</strong> $14,500/year &rarr; <strong>$14,500,000 ($14.50M)</strong> Starting ARR.</div>
+          <div><strong class="text-gray-900">Assumed Baseline Gross Retention:</strong> <strong>85.0%</strong> (15.0% logo churn = &minus;$2,175,000 ARR).</div>
+          <div><strong class="text-gray-900">Assumed Baseline Expansion:</strong> <strong>+19.0%</strong> (+$2,755,000 ARR) &rarr; <strong>104.0%</strong> Baseline NDR ($15.08M Ending ARR).</div>
+          <div><strong class="text-gray-900">Assumed SaaS Gross Margin:</strong> <strong>85.0%</strong> blended gross margin on incremental recurring revenue.</div>
+          <div><strong class="text-gray-900">Incremental Support Pod Cost:</strong> 14 Bengaluru specialists on US evening shift = <strong>$220,000/year</strong> (~₹1.85 Cr at ₹84.2/$).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: KEY PERFORMANCE INDICATORS (KPIs) -->
+    <section id="kpis" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">8. Key Performance Indicators (KPIs)</h2>
+      <p class="text-sm text-gray-600 mb-5">
+        Each KPI below separates statutory accounting entities and displays its exact source, access date, and verification status.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="border border-gray-200 rounded-lg p-4 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-medium text-gray-500">FY25 India Standalone Revenue</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>
+            </div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">₹64.4 Cr</div>
+            <div class="inline-flex items-center gap-1 text-xs font-semibold text-brand bg-brand-light px-2 py-0.5 rounded mb-2">
+              <span>&uarr; +134.15% YoY</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              Up from ₹27.5 Cr in FY24 (group consolidated revenue reported at ₹110.8 Cr, +130.3% YoY).
+            </p>
+          </div>
+          <div class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+            Source: <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 (MCA)</a>, accessed Dec 9, 2026
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="border border-gray-200 rounded-lg p-4 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-medium text-gray-500">FY25 India Standalone Net Loss</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>
+            </div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">₹58.7 Cr</div>
+            <div class="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 bg-gray-100 px-2 py-0.5 rounded mb-2">
+              <span>-91.1% Net Margin | 1.91x Exp/Rev</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              Narrowed from ₹70.1 Cr in FY24; FY25 group consolidated net loss was ₹54.7 Cr.
+            </p>
+          </div>
+          <div class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+            Source: <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42</a> &amp; <a href="https://www.tofler.in/sprinto-technology-private-limited/company/U72200KA2019PTC129157" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tofler</a>, accessed Dec 9, 2026
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="border border-gray-200 rounded-lg p-4 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-medium text-gray-500">Median Contract Benchmark</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>
+            </div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">$15,000/yr</div>
+            <div class="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 bg-gray-100 px-2 py-0.5 rounded mb-2">
+              <span>vs. $9,500/yr Entry List</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              Vendr observed range: $13,167–$16,000/yr; aligns with 3–4 frameworks on AWS list pricing.
+            </p>
+          </div>
+          <div class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+            Source: <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a> &amp; <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS</a>, accessed Dec 9, 2026
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="border border-gray-200 rounded-lg p-4 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-medium text-gray-500">Base Case Target NDR</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption</span>
+            </div>
+            <div class="text-2xl font-bold text-brand mb-1">118.0%</div>
+            <div class="inline-flex items-center gap-1 text-xs font-semibold text-brand bg-brand-light px-2 py-0.5 rounded mb-2">
+              <span>&uarr; +14.0% pts vs. 104.0%</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              Modeled as 92.0% gross retention + 26.0% expansion across 1,000 renewing accounts.
+            </p>
+          </div>
+          <div class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+            Source: Illustrative Cohort Model (Dec 9, 2026)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: OVERALL PERFORMANCE ANALYSIS (INTERACTIVE CHART 1 + TABLE) -->
+    <section id="financial-performance" class="mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-1">9. Overall Financial Performance Analysis (FY24 vs. FY25)</h2>
+          <p class="text-sm text-gray-600">Switch between India Standalone MCA-derived figures and Group Consolidated summary figures.</p>
+        </div>
+        <!-- Interactive Slicers -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-1 text-xs">
+            <button type="button" id="btn-entity-india" onclick="setFinancialEntity('india')" class="px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors">
+              India Standalone (MCA)
+            </button>
+            <button type="button" id="btn-entity-consolidated" onclick="setFinancialEntity('consolidated')" class="px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors">
+              Group Consolidated Summary
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Chart 1 Card -->
+      <div class="border border-gray-200 rounded-lg p-5 sm:p-6 bg-white mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 id="fin-chart-title" class="text-base font-bold text-gray-900">India Standalone Entity Financials: Sprinto Technology Pvt Ltd (FY24 vs. FY25, in ₹ Crore)</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold bg-white text-gray-800 border border-gray-300 rounded">Secondary Source</span>
+            </div>
+            <p id="fin-chart-subtitle" class="text-xs text-gray-500">
+              Source: <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 (MCA Filings)</a> &amp; <a href="https://www.tofler.in/sprinto-technology-private-limited/company/U72200KA2019PTC129157" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tofler</a> (Accessed Dec 9, 2026)
+            </p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-medium text-gray-600 shrink-0">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gray-300 inline-block"></span> FY24 Actual</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-brand inline-block"></span> FY25 Actual</span>
+          </div>
+        </div>
+
+        <!-- SVG Bar Chart Container -->
+        <div id="fin-chart-container" class="w-full overflow-hidden"></div>
+
+        <!-- Plain-English Chart Explanation & Business Insight -->
+        <div class="mt-4 pt-4 border-t border-gray-100 space-y-2 text-sm">
+          <p id="fin-chart-explanation" class="text-gray-700"></p>
+          <p id="fin-chart-insight" class="text-gray-800 bg-gray-50 p-3 rounded-md border border-gray-200"></p>
+        </div>
+      </div>
+
+      <!-- Statutory Financial Table -->
+      <div class="overflow-x-auto table-scroll border border-gray-200 rounded-lg">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-gray-600">
+              <th class="py-3 px-4">Financial Metric</th>
+              <th class="py-3 px-4 text-right">FY24 Actual</th>
+              <th class="py-3 px-4 text-right">FY25 Actual</th>
+              <th class="py-3 px-4 text-right">YoY / Ratio</th>
+              <th class="py-3 px-4">Source &amp; Plain-English Takeaway</th>
+            </tr>
+          </thead>
+          <tbody id="fin-table-body" class="divide-y divide-gray-200 text-gray-700"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 10: DETAILED ANALYSIS: PRICING BENCHMARKS & YEAR-1 VS YEAR-2 MATRIX -->
+    <section id="comparison-matrix" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">10. Detailed Analysis: Pricing Structure &amp; Year-1 vs. Year-2 Comparison</h2>
+      <p class="text-sm text-gray-600 mb-6">
+        Sprinto does not publicly disclose its current revenue split by product (<span class="px-1.5 py-0.5 text-[11px] font-semibold bg-white text-gray-500 border border-dashed border-gray-400 rounded">Unverified</span>). Below, we examine verified AWS list pricing against Vendr contract benchmarks, alongside an illustrative management scenario for future renewal packaging.
+      </p>
+
+      <!-- Interactive Pricing & Packaging Chart Card -->
+      <div class="border border-gray-200 rounded-lg p-5 sm:p-6 bg-white mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 id="pricing-chart-title" class="text-base font-bold text-gray-900">Published AWS List Pricing vs. Vendr Contract Benchmarks ($ USD / Year)</h3>
+              <span id="pricing-chart-badge" class="px-2 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified + Secondary Source</span>
+            </div>
+            <p id="pricing-chart-subtitle" class="text-xs text-gray-500">
+              Sources: <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS Marketplace</a>,
+              <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a>, and
+              <a href="https://scrutineer.ai/blog/sprinto-pricing" target="_blank" rel="noopener noreferrer" class="text-brand underline">Scrutineer</a> (Accessed Dec 9, 2026)
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-1 text-xs no-print shrink-0">
+            <button type="button" id="mix-btn-pricing" onclick="setSection10View('pricing')" class="px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors">
+              Verified Pricing Tiers
+            </button>
+            <button type="button" id="mix-btn-scenario" onclick="setSection10View('scenario')" class="px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors">
+              Illustrative Target Mix
+            </button>
+          </div>
+        </div>
+
+        <div id="section10-visual-container" class="w-full overflow-hidden"></div>
+
+        <div class="mt-5 pt-4 border-t border-gray-100 space-y-2 text-sm">
+          <p id="section10-explanation" class="text-gray-700"></p>
+          <p id="section10-insight" class="text-gray-800 bg-gray-50 p-3 rounded-md border border-gray-200"></p>
+        </div>
+      </div>
+
+      <!-- Two-Dimensional Diagnostic Matrix Table with Filter & Search -->
+      <div class="border border-gray-200 rounded-lg bg-white overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-gray-200 bg-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-gray-900">Year-1 Onboarding vs. Year-2 Post-Renewal Matrix</h3>
+            <p class="text-xs text-gray-500">Filter by operational area to inspect verified evidence vs. structural explanations</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="matrix-category-filter" onchange="renderMatrixTable()" aria-label="Filter matrix by category" class="text-xs border border-gray-300 rounded-md px-2.5 py-1.5 bg-white text-gray-800 focus:outline-none focus:border-brand">
+              <option value="all">All Dimensions (5)</option>
+              <option value="Pricing">Pricing &amp; Contracts</option>
+              <option value="Support">Support &amp; Time Zones</option>
+              <option value="Product">Product &amp; Integrations</option>
+              <option value="Sentiment">Customer Sentiment</option>
+            </select>
+            <input type="text" id="matrix-search-input" oninput="renderMatrixTable()" placeholder="Search keyword..." aria-label="Search matrix table" class="text-xs border border-gray-300 rounded-md px-2.5 py-1.5 bg-white text-gray-800 w-36 sm:w-44 focus:outline-none focus:border-brand" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-white border-b border-gray-200 text-xs font-semibold uppercase text-gray-600">
+                <th class="py-3 px-4 w-1/6">Dimension</th>
+                <th class="py-3 px-4 w-1/4">Year-1 Experience</th>
+                <th class="py-3 px-4 w-1/3">Year-2 Post-Renewal Reality</th>
+                <th class="py-3 px-4 w-1/4">Source &amp; Status</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-table-body" class="divide-y divide-gray-200 text-gray-700"></tbody>
+          </table>
+        </div>
+        <div class="p-4 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
+          <strong>Table Explanation:</strong> Sprinto does not publish internal support SLA tiers or individual renewal invoices (<span class="px-1 py-0.2 text-[10px] font-semibold bg-white text-gray-500 border border-dashed border-gray-400 rounded">Unverified</span>). The matrix above reflects verified G2 reviewer reports and public AWS/Vendr pricing benchmarks.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: TRENDS AND PATTERNS (VERIFIED G2 CUSTOMER REVIEW EVIDENCE) -->
+    <section id="trends-patterns" class="mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-1">11. Verified G2 Customer Review Evidence: Praise vs. Friction Themes</h2>
+          <p class="text-sm text-gray-600">
+            Actual mention counts across 1,690+ verified G2 reviews (<a href="https://www.g2.com/products/sprinto-inc/reviews?qs=pros-and-cons" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Pros &amp; Cons</a>, accessed Dec 9, 2026;
+            <span class="inline-block px-1.5 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>).
+          </p>
+        </div>
+        <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-1 text-xs no-print">
+          <button type="button" id="g2-btn-cons" onclick="setG2Mode('cons')" class="px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors">
+            Top Complaint Themes
+          </button>
+          <button type="button" id="g2-btn-pros" onclick="setG2Mode('pros')" class="px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors">
+            Top Praise Themes
+          </button>
+        </div>
+      </div>
+
+      <!-- G2 Theme Bar Chart Card -->
+      <div class="border border-gray-200 rounded-lg p-5 sm:p-6 bg-white mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="g2-chart-title" class="text-base font-bold text-gray-900">Top G2 Complaint Themes by Verified Review Mentions</h3>
+            <p class="text-xs text-gray-500">
+              Source: <a href="https://www.g2.com/products/sprinto-inc/reviews?qs=pros-and-cons" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Sprinto Pros &amp; Cons Summary</a> (Accessed Dec 9, 2026)
+            </p>
+          </div>
+          <span class="px-2 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded self-start sm:self-auto">Verified</span>
+        </div>
+
+        <div id="g2-chart-container" class="w-full overflow-hidden"></div>
+
+        <div class="mt-4 pt-4 border-t border-gray-100 space-y-2 text-sm">
+          <p id="g2-chart-explanation" class="text-gray-700"></p>
+          <p id="g2-chart-insight" class="text-gray-800 bg-gray-50 p-3 rounded-md border border-gray-200"></p>
+        </div>
+      </div>
+
+      <!-- Verbatim G2 Review Evidence Table -->
+      <div class="overflow-x-auto table-scroll border border-gray-200 rounded-lg">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-gray-600">
+              <th class="py-3 px-4">Reviewer Profile</th>
+              <th class="py-3 px-4">G2 Rating</th>
+              <th class="py-3 px-4">Verified Review Summary &amp; Technical Details</th>
+              <th class="py-3 px-4">Source &amp; Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-gray-700">
+            <tr class="align-top">
+              <td class="py-3 px-4 font-medium text-gray-900">Multi-Year Customer (Post-Renewal)</td>
+              <td class="py-3 px-4 font-bold text-gray-900">0.5 / 5.0</td>
+              <td class="py-3 px-4">Titled <em>"From 10/10 to 1/10 &rarr; A serious failure in service and accountability."</em> Reported severe drop in support responsiveness and leadership escalation ownership after renewing.</td>
+              <td class="py-3 px-4 text-xs">
+                <a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Review</a> (Accessed Dec 9, 2026)<br />
+                <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>
+              </td>
+            </tr>
+            <tr class="align-top">
+              <td class="py-3 px-4 font-medium text-gray-900">Multi-Year Customer (Post-Year 1)</td>
+              <td class="py-3 px-4 font-bold text-gray-900">1.5 / 5.0</td>
+              <td class="py-3 px-4">Titled <em>"After the first year of using Sprinto, our overall impression has become worse."</em> Cited rising renewal costs, missing <strong>Microsoft Sentinel</strong> and <strong>Microsoft Defender for Cloud</strong> integrations, and <code>Dr. Sprinto</code> desktop agent failing to send telemetry automatically.</td>
+              <td class="py-3 px-4 text-xs">
+                <a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Review</a> (Accessed Dec 9, 2026)<br />
+                <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>
+              </td>
+            </tr>
+            <tr class="align-top">
+              <td class="py-3 px-4 font-medium text-gray-900">HIPAA &amp; SOC 2 Customer</td>
+              <td class="py-3 px-4 font-bold text-brand">4.5 / 5.0</td>
+              <td class="py-3 px-4">Praised structured workflows and helpful onboarding specialists for first-time compliance, while noting clunky UI navigation and manual workarounds for Microsoft 365 and <code>Dr. Sprinto</code> checks.</td>
+              <td class="py-3 px-4 text-xs">
+                <a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Review</a> (Accessed Dec 9, 2026)<br />
+                <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>
+              </td>
+            </tr>
+            <tr class="align-top">
+              <td class="py-3 px-4 font-medium text-gray-900">Year-1 Startup Buyer</td>
+              <td class="py-3 px-4 font-bold text-brand">5.0 / 5.0</td>
+              <td class="py-3 px-4">Highlighted fast initial audit preparation, automated AWS/GitHub evidence collection, and responsive Bengaluru implementation guidance.</td>
+              <td class="py-3 px-4 text-xs">
+                <a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Review</a> (Accessed Dec 9, 2026)<br />
+                <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 12: IMPORTANT FINDINGS -->
+    <section id="important-findings" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">12. Important Findings: Verified Facts vs. Operational Explanations</h2>
+      <p class="text-sm text-gray-600 mb-5">
+        Below we separate documented facts from operational explanations inferred from Sprinto’s corporate footprint and customer feedback.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand">Documented Empirical Findings</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-brand-light text-brand border border-brand-border rounded">Verified / Secondary</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-gray-700 list-disc pl-4">
+            <li><strong>Standalone vs. Group Financials:</strong> India standalone revenue rose +134.15% to ₹64.4 Cr with a ₹58.7 Cr net loss (-91.1% margin; <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42</a>, accessed Dec 9, 2026). Group consolidated revenue reached ₹110.8 Cr (+130.3% YoY) with a ₹54.7 Cr net loss (<a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42</a>, accessed Dec 9, 2026).</li>
+            <li><strong>Cross-Sectional Pricing Spread:</strong> AWS entry list pricing is $9,500/yr (&le;100 staff, 1 framework; <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS</a>), whereas Vendr’s median deal is $15,000/yr (<a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a>, accessed Dec 9, 2026)—consistent with multi-framework packages ($15,500/yr for 4 frameworks per <a href="https://scrutineer.ai/blog/sprinto-pricing" target="_blank" rel="noopener noreferrer" class="text-brand underline">Scrutineer</a>).</li>
+            <li><strong>Post-Renewal G2 Downgrades:</strong> Multi-year reviewers downgraded ratings to 0.5/5 and 1.5/5 citing post-renewal escalation breakdowns, renewal cost increases, <code>Dr. Sprinto</code> telemetry dropouts, and missing Microsoft Sentinel/Defender connectors (<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2</a>, accessed Dec 9, 2026).</li>
+          </ul>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-5 bg-gray-50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-700">Operational Root Explanations</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-gray-200 text-gray-800 rounded">Analytical Inference</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-gray-700 list-disc pl-4">
+            <li><strong>US–India Time-Zone Friction:</strong> With Dealroom estimating ~91% of Sprinto’s staff in India (<a href="https://dealroom.co/companies/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Dealroom</a>, accessed Dec 9, 2026), an urgent North American ticket raised at 3:00 PM EST arrives in Bengaluru at 1:30 AM IST next day (12:30 AM IST during EDT).</li>
+            <li><strong>Onboarding-Heavy Delivery Focus:</strong> High-touch implementation specialists help startups pass their first audit, but multi-year accounts report weaker ongoing accountability once onboarding concludes.</li>
+            <li><strong>Uncapped Renewal Negotiations:</strong> Vendr notes buyers should negotiate explicit multi-year renewal price caps upfront to prevent steep Year-2 uplifts (<a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a>, accessed Dec 9, 2026).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 13: BUSINESS PROBLEMS IDENTIFIED -->
+    <section id="problems-identified" class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4">13. Four Core Business Problems Identified</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="text-xs font-semibold text-brand mb-1">Problem 01</div>
+          <h3 class="text-base font-bold text-gray-900 mb-2">Post-Renewal Service &amp; Escalation Drop</h3>
+          <p class="text-sm text-gray-700">
+            Verified multi-year G2 reviewers report sharp drops in support responsiveness and leadership accountability after their first audit and renewal cycle (<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a>, accessed Dec 9, 2026).
+          </p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="text-xs font-semibold text-brand mb-1">Problem 02</div>
+          <h3 class="text-base font-bold text-gray-900 mb-2">Renewal Cost Friction &amp; Multi-Framework Step-Ups</h3>
+          <p class="text-sm text-gray-700">
+            Adding frameworks ($2,000/yr each on AWS list pricing) or crossing the 100-employee Starter cap pushes contracts toward $15,000+/yr, creating renewal friction when paired with declining support (<a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS</a> &amp; <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a>, accessed Dec 9, 2026).
+          </p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="text-xs font-semibold text-brand mb-1">Problem 03</div>
+          <h3 class="text-base font-bold text-gray-900 mb-2">IST &harr; US Eastern Time Coverage Gap</h3>
+          <p class="text-sm text-gray-700">
+            Without a dedicated evening shift in Bengaluru, afternoon issues in North America (3:00 PM EST = 1:30 AM IST next day; 3:00 PM EDT = 12:30 AM IST next day) wait until the next Indian business morning.
+          </p>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="text-xs font-semibold text-brand mb-1">Problem 04</div>
+          <h3 class="text-base font-bold text-gray-900 mb-2">Endpoint Telemetry &amp; Microsoft Stack Gaps</h3>
+          <p class="text-sm text-gray-700">
+            Verified G2 reviewers flag <code>Dr. Sprinto</code> failing to send laptop telemetry automatically and missing native connectors for <strong>Microsoft Sentinel</strong> and <strong>Microsoft Defender for Cloud</strong> (<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a>, accessed Dec 9, 2026).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 14: RECOMMENDATIONS & INTERACTIVE 90-DAY ROADMAP -->
+    <section id="recommendations" class="mb-12">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900">14. Practical Recommendations: Three-Pillar Turnaround Plan</h2>
+        <span class="px-2 py-0.5 text-xs font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption / Proposed Strategy</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-6">
+        These proposed interventions target the exact support, pricing, and product issues documented in Section 11 without inflating Bengaluru headcount.
+      </p>
+
+      <div class="space-y-4 mb-8">
+        <!-- Pillar 1 -->
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-base font-bold text-gray-900">Pillar 1: 14-Person Bengaluru US-Overlap Support Pod &amp; Escalation SLA</h3>
+            <span class="text-xs font-semibold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Model Assumption: $220,000/yr (~₹1.85 Cr)</span>
+          </div>
+          <p class="text-sm text-gray-700">
+            Assign 10 senior support engineers and 4 escalation leads in Bengaluru to a <strong>6:30 PM – 3:30 AM IST shift</strong>, which directly covers <strong>8:00 AM – 5:00 PM EST</strong> (winter) and <strong>9:00 AM – 6:00 PM EDT</strong> (summer). Enforce a 2-hour first-response SLA during US business hours, assign a Director/VP sponsor within 24 hours for at-risk renewals, and conduct mandatory readiness reviews 60 days before renewal.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-base font-bold text-gray-900">Pillar 2: Transparent Renewal Price Caps &amp; Multi-Framework Bundle Credits</h3>
+            <span class="text-xs font-semibold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Model Assumption: Renewal Guardrails</span>
+          </div>
+          <p class="text-sm text-gray-700">
+            Offer written <strong>7% annual renewal price caps</strong> on base subscriptions for early renewals (45+ days prior) alongside a <strong>30% bundle credit</strong> on a second framework (ISO 27001, GDPR, HIPAA, or ISO 42001). Because Sprinto’s cross-mapping engine reuses existing security controls, multi-framework renewals expand ACV while preserving high software gross margins.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="border border-gray-200 rounded-lg p-5 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-base font-bold text-gray-900">Pillar 3: 90-Day Endpoint Telemetry &amp; Microsoft Security Integration Sprint</h3>
+            <span class="text-xs font-semibold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Model Assumption: Product Roadmap</span>
+          </div>
+          <p class="text-sm text-gray-700">
+            Rebuild <code>Dr. Sprinto</code> as a self-healing background daemon with automated employee reminders when heartbeats pause, and prioritize native API integrations for <strong>Microsoft Sentinel</strong> and <strong>Microsoft Defender for Cloud</strong> to address the exact enterprise blockers cited on G2.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 90-Day Implementation Roadmap Table -->
+      <div class="border border-gray-200 rounded-lg bg-white overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-gray-200 bg-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-gray-900">Proposed 90-Day Execution Roadmap (Illustrative Plan)</h3>
+            <p class="text-xs text-gray-500">Filter action items by rollout phase or responsible department</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="roadmap-phase-filter" onchange="renderRoadmapTable()" aria-label="Filter roadmap by phase" class="text-xs border border-gray-300 rounded-md px-2.5 py-1.5 bg-white text-gray-800 focus:outline-none focus:border-brand">
+              <option value="all">All Phases</option>
+              <option value="Days 1–30">Phase 1: Days 1–30</option>
+              <option value="Days 31–60">Phase 2: Days 31–60</option>
+              <option value="Days 61–90">Phase 3: Days 61–90</option>
+            </select>
+            <select id="roadmap-owner-filter" onchange="renderRoadmapTable()" aria-label="Filter roadmap by owner" class="text-xs border border-gray-300 rounded-md px-2.5 py-1.5 bg-white text-gray-800 focus:outline-none focus:border-brand">
+              <option value="all">All Owners</option>
+              <option value="Customer Success">Customer Success</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Revenue & RevOps">Revenue &amp; RevOps</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-white border-b border-gray-200 text-xs font-semibold uppercase text-gray-600">
+                <th class="py-3 px-4">Timeline</th>
+                <th class="py-3 px-4">Proposed Deliverable</th>
+                <th class="py-3 px-4">Owner</th>
+                <th class="py-3 px-4">Target Success Gate</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-table-body" class="divide-y divide-gray-200 text-gray-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 15: EXPECTED BUSINESS IMPACT (INTERACTIVE SCENARIO SIMULATOR + CHART 4 + TABLE) -->
+    <section id="business-impact" class="mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900">15. Expected Business Impact (Illustrative Cohort Model)</h2>
+            <span class="px-2 py-0.5 text-xs font-semibold bg-gray-200 text-gray-800 rounded">Model Assumption</span>
+          </div>
+          <p class="text-sm text-gray-600">
+            12-month simulation across <strong>1,000 renewing accounts</strong> at $14,500 ACV ($14.50M Starting ARR; 85.0% Gross Margin; $220,000 Support Pod Cost).
+          </p>
+        </div>
+
+        <!-- Scenario Slicer Buttons -->
+        <div class="inline-flex flex-wrap rounded-lg border border-gray-200 bg-gray-50 p-1 text-xs no-print">
+          <button type="button" id="scen-btn-conservative" onclick="setImpactScenario('conservative')" class="px-2.5 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors">
+            Conservative (+5 pts NDR)
+          </button>
+          <button type="button" id="scen-btn-base" onclick="setImpactScenario('base')" class="px-2.5 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors">
+            Base Case (+14 pts NDR)
+          </button>
+          <button type="button" id="scen-btn-upside" onclick="setImpactScenario('upside')" class="px-2.5 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors">
+            Upside (+20 pts NDR)
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Scenario KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="text-xs text-gray-500 mb-1">Modeled Gross Retention</div>
+          <div id="scen-kpi-retention" class="text-xl sm:text-2xl font-bold text-gray-900">92.0%</div>
+          <div id="scen-kpi-retention-diff" class="text-xs font-medium text-brand mt-0.5">+7.0 pts vs. 85.0% baseline</div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="text-xs text-gray-500 mb-1">Modeled Net Dollar Retention</div>
+          <div id="scen-kpi-ndr" class="text-xl sm:text-2xl font-bold text-gray-900">118.0%</div>
+          <div id="scen-kpi-ndr-diff" class="text-xs font-medium text-brand mt-0.5">+14.0 pts vs. 104.0% baseline</div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div class="text-xs text-gray-500 mb-1">Incremental ARR vs. Baseline</div>
+          <div id="scen-kpi-arr" class="text-xl sm:text-2xl font-bold text-brand">+$2.03M</div>
+          <div id="scen-kpi-arr-inr" class="text-xs font-medium text-gray-600 mt-0.5">+$2,030,000 (~₹17.1 Cr)</div>
+        </div>
+        <div class="border border-gray-200 rounded-lg p-4 bg-brand-light border-brand-border">
+          <div class="text-xs text-brand-dark font-medium mb-1">Net Benefit &amp; GP / Cost Ratio</div>
+          <div id="scen-kpi-roi" class="text-xl sm:text-2xl font-bold text-brand">+$1.51M</div>
+          <div id="scen-kpi-profit" class="text-xs font-medium text-brand-dark mt-0.5">7.84x GP/Cost (6.84x Net ROI)</div>
+        </div>
+      </div>
+
+      <!-- Interactive Chart 4 Card -->
+      <div class="border border-gray-200 rounded-lg p-5 sm:p-6 bg-white mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="impact-chart-title" class="text-base font-bold text-gray-900">1,000-Customer Cohort Simulation: Assumed Baseline vs. Base Case Target ($ Millions)</h3>
+            <p class="text-xs text-gray-500">All figures derived from explicit Model Assumptions (Starting ARR = $14.50M; Gross Margin = 85.0%; Pod Cost = $0.22M)</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-medium text-gray-600 shrink-0">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gray-300 inline-block"></span> Assumed Baseline</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-brand inline-block"></span> Selected Scenario</span>
+          </div>
+        </div>
+
+        <div id="impact-chart-container" class="w-full overflow-hidden"></div>
+
+        <div class="mt-4 pt-4 border-t border-gray-100 space-y-2 text-sm">
+          <p id="impact-chart-explanation" class="text-gray-700"></p>
+          <p class="text-gray-800 bg-gray-50 p-3 rounded-md border border-gray-200">
+            <strong class="text-brand">Business Insight:</strong> Across all three modeled scenarios, the $220,000 annual US-hours support investment generates positive net gross profit (ranging from +$396,250 in the Conservative case to +$2,245,000 in the Upside case) without additional customer acquisition spend.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cohort Financial Impact Table -->
+      <div class="overflow-x-auto table-scroll border border-gray-200 rounded-lg">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-gray-600">
+              <th class="py-3 px-4">Cohort Model Line Item</th>
+              <th class="py-3 px-4 text-right">Assumed Baseline</th>
+              <th id="impact-col-header" class="py-3 px-4 text-right text-brand">Base Case (+14 pts NDR)</th>
+              <th class="py-3 px-4 text-right">Variance</th>
+              <th class="py-3 px-4">Exact Formula / Calculation</th>
+            </tr>
+          </thead>
+          <tbody id="impact-table-body" class="divide-y divide-gray-200 text-gray-700"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 16: FINAL CONCLUSION -->
+    <section id="conclusion" class="mb-10 bg-gray-50 border border-gray-200 rounded-lg p-6 sm:p-7">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">16. Final Conclusion</h2>
+      <p class="text-gray-700 mb-3">
+        Sprinto has demonstrated strong top-line growth—scaling India standalone revenue to ₹64.4 Cr (+134.15% YoY) and group consolidated revenue to ₹110.8 Cr (+130.3% YoY) in FY25. However, standalone net losses of ₹58.7 Cr and group net losses of ₹54.7 Cr highlight the financial urgency of retaining renewing customers.
+      </p>
+      <p class="text-gray-700">
+        By establishing a Bengaluru support shift aligned with US Eastern hours (6:30 PM – 3:30 AM IST), offering transparent multi-year renewal caps and multi-framework credits, and resolving documented <code>Dr. Sprinto</code> and Microsoft Sentinel/Defender integration gaps, Sprinto can protect Net Dollar Retention and narrow its operating losses sustainably.
+      </p>
+    </section>
+
+    <!-- Editorial Footer & Author Credits -->
+    <footer class="pt-6 pb-8 border-t border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-gray-500">
+      <div>
+        <p class="font-semibold text-gray-900">Case Study &amp; Factual Audit Prepared by Manoj Kumar G</p>
+        <p class="mt-0.5">All external sources accessed and audited on December 9, 2026.</p>
+      </div>
+      <button type="button" onclick="window.print()" class="no-print px-3 py-1.5 border border-gray-300 rounded-md text-gray-700 font-medium hover:bg-gray-50 transition-colors shrink-0">
+        Print / Save PDF
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED & MODELED DATASETS
+    // =========================================================================
+    let currentEntity = 'india';
+    let currentSection10View = 'pricing';
+    let currentG2Mode = 'cons';
+    let currentImpactScenario = 'base';
+
+    const FINANCIAL_DATA = {
+      india: {
+        title: 'India Standalone Entity Financials: Sprinto Technology Pvt Ltd (FY24 vs. FY25, in ₹ Crore)',
+        subtitle: 'Source: <a href="https://inc42.com/company/sprinto/financials/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 (MCA Filings)</a> &amp; <a href="https://www.tofler.in/sprinto-technology-private-limited/company/U72200KA2019PTC129157" target="_blank" rel="noopener noreferrer" class="text-brand underline">Tofler</a> (Accessed Dec 9, 2026)',
+        explanation: 'What this chart shows: In FY25, Sprinto’s Indian subsidiary (Sprinto Technology Private Limited) grew standalone revenue by +134.15% from ₹27.5 Cr to ₹64.4 Cr, while total expenses increased +26.02% from ₹97.6 Cr to ₹123.0 Cr. Standalone net loss narrowed by 16.26% from ₹70.1 Cr to ₹58.7 Cr, and total assets rose to ₹136.5 Cr following the April 2024 Series B infusion.',
+        insight: '<strong class="text-brand">Business Insight:</strong> Revenue grew five times faster than expenses in FY25 (+134.15% vs. +26.02%), showing operating leverage in Bengaluru. However, a 1.91x expense-to-revenue ratio (-91.1% standalone net margin) means retaining existing recurring customers is vital to closing the profitability gap.',
+        bars: [
+          { label: 'Standalone Revenue', fy24: 27.5, fy25: 64.4, unit: '₹ Cr' },
+          { label: 'Total Expenses', fy24: 97.6, fy25: 123.0, unit: '₹ Cr' },
+          { label: 'Standalone Net Loss', fy24: 70.1, fy25: 58.7, unit: '₹ Cr' },
+          { label: 'Total Assets', fy24: 29.5, fy25: 136.5, unit: '₹ Cr' }
+        ],
+        rows: [
+          {
+            metric: 'Standalone Operating Revenue',
+            fy24: '₹27.5 Cr',
+            fy25: '₹64.4 Cr',
+            change: '+134.15% YoY',
+            takeaway: 'Inc42 / Tofler (accessed Dec 9, 2026): More than doubled YoY in the Indian subsidiary.'
+          },
+          {
+            metric: 'Total Standalone Expenses',
+            fy24: '₹97.6 Cr',
+            fy25: '₹123.0 Cr',
+            change: '+26.02% YoY',
+            takeaway: 'Inc42 / Tofler (accessed Dec 9, 2026): 1.91x expense-to-revenue ratio in FY25 (down from 3.55x in FY24).'
+          },
+          {
+            metric: 'Standalone Net Loss (PAT)',
+            fy24: '(₹70.1 Cr)',
+            fy25: '(₹58.7 Cr)',
+            change: '-16.26% loss',
+            takeaway: 'Inc42 / Tofler (accessed Dec 9, 2026): -91.1% net margin in FY25; loss narrowed by ₹11.4 Cr.'
+          },
+          {
+            metric: 'Total Entity Assets',
+            fy24: '₹29.5 Cr',
+            fy25: '₹136.5 Cr',
+            change: '+362.71% YoY',
+            takeaway: 'Inc42 / Tofler (accessed Dec 9, 2026): Reflects April 2024 Series B capital allocation into India.'
+          }
+        ]
+      },
+      consolidated: {
+        title: 'Group Consolidated Summary: Sprinto Global Operations (FY24 vs. FY25, in ₹ Crore)',
+        subtitle: 'Source: <a href="https://inc42.com/company/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Inc42 Company Profile</a> (Accessed Dec 9, 2026) — Note: US parent GAAP filings are not publicly disclosed',
+        explanation: 'What this chart shows: Group consolidated revenue rose +130.35% from ₹48.1 Cr in FY24 to ₹110.8 Cr in FY25. Consolidated net loss for FY25 was reported at ₹54.7 Cr (FY24 consolidated net loss is not publicly itemized in the summary source).',
+        insight: '<strong class="text-brand">Business Insight:</strong> Group consolidated revenue (₹110.8 Cr) is ₹46.4 Cr higher than India standalone revenue (₹64.4 Cr) because commercial contracts are billed through the Delaware parent (Sprinto Inc.). Protecting renewals directly preserves consolidated top-line compounding.',
+        bars: [
+          { label: 'Consolidated Revenue', fy24: 48.1, fy25: 110.8, unit: '₹ Cr' },
+          { label: 'Consolidated Net Loss', fy24: 0, fy25: 54.7, unit: '₹ Cr', fy24Missing: true }
+        ],
+        rows: [
+          {
+            metric: 'Group Consolidated Revenue',
+            fy24: '₹48.1 Cr',
+            fy25: '₹110.8 Cr',
+            change: '+130.35% YoY',
+            takeaway: 'Inc42 Group Summary (accessed Dec 9, 2026): Reflects global commercial billings across 75 countries.'
+          },
+          {
+            metric: 'Group Consolidated Net Loss',
+            fy24: 'Not Disclosed',
+            fy25: '(₹54.7 Cr)',
+            change: '-49.37% margin',
+            takeaway: 'Inc42 Group Summary (accessed Dec 9, 2026): Consolidated accounting loss; full cash flow statement is private.'
+          }
+        ]
+      }
+    };
+
+    const PRICING_BENCHMARKS = [
+      { label: 'AWS Starter Base (0 Frameworks)', value: 7500, badge: 'Verified', note: 'AWS Marketplace list base for ≤100 employees' },
+      { label: 'AWS Entry Floor (1 Framework)', value: 9500, badge: 'Verified', note: '$7,500 base + $2,000 first framework on AWS' },
+      { label: 'Vendr Observed Low End', value: 13167, badge: 'Secondary Source', note: 'Lower bound of Vendr observed contracts' },
+      { label: 'Vendr Median Contract Value', value: 15000, badge: 'Secondary Source', note: 'Vendr median across tracked Sprinto deals' },
+      { label: 'AWS List 4-Framework Benchmark', value: 15500, badge: 'Secondary Source', note: '$7,500 base + 4 × $2,000 frameworks (Scrutineer)' },
+      { label: 'Vendr Observed High End', value: 16000, badge: 'Secondary Source', note: 'Upper bound of Vendr observed contracts' }
+    ];
+
+    const TARGET_SCENARIO_MIX = [
+      { label: 'Multi-Framework Core (SOC 2 + ISO 27001 / GDPR)', pct: 55, color: '#0C7B75' },
+      { label: 'AI Governance Add-On (ISO/IEC 42001)', pct: 20, color: '#374151' },
+      { label: 'Vendor Risk & Trust Center Modules', pct: 15, color: '#6B7280' },
+      { label: 'Dedicated US-Hours SLA & Enterprise Support', pct: 10, color: '#D1D5DB' }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        category: 'Pricing',
+        dimension: 'Contract Pricing & Packaging',
+        year1: 'AWS Marketplace entry list starts at $7,500/yr Starter base (≤100 staff) + $2,000/yr per framework ($9,500/yr floor for 1 framework).',
+        year2: 'Vendr median contract benchmark sits at $15,000/yr (observed range $13,167–$16,000/yr), reflecting multi-framework expansion ($2,000/yr per framework) or scaling past 100 employees.',
+        source: '<a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS</a> &amp; <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a> (Dec 9, 2026)',
+        badge: 'Verified + Secondary Source'
+      },
+      {
+        category: 'Support',
+        dimension: 'Onboarding vs. Ongoing Support',
+        year1: '151 G2 mentions praise responsive support and 76 praise smooth onboarding during initial SOC 2 / ISO 27001 readiness.',
+        year2: 'Multi-year G2 reviewers (rated 0.5/5 and 1.5/5) report sharp drops in post-renewal service quality and escalation accountability once initial audit closes.',
+        source: '<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a> (Dec 9, 2026)',
+        badge: 'Verified'
+      },
+      {
+        category: 'Support',
+        dimension: 'Time-Zone Coverage (IST vs. US Eastern)',
+        year1: 'Scheduled implementation calls are coordinated around buyer availability during initial setup.',
+        year2: 'With ~91% of staff estimated in India (Dealroom), an urgent ticket filed at 3:00 PM EST arrives at 1:30 AM IST next day (12:30 AM IST during EDT), delaying same-day resolution.',
+        source: '<a href="https://dealroom.co/companies/sprinto/" target="_blank" rel="noopener noreferrer" class="text-brand underline">Dealroom</a> &amp; UTC Math (Dec 9, 2026)',
+        badge: 'Secondary Source'
+      },
+      {
+        category: 'Product',
+        dimension: 'Endpoint Agent & Cloud Stack Depth',
+        year1: 'Standard AWS, GitHub, and Google Workspace connectors automate evidence collection smoothly for lean startup stacks.',
+        year2: 'Verified G2 reviewers cite Dr. Sprinto desktop agent telemetry dropouts (requiring manual restarts) and missing Microsoft Sentinel and Microsoft Defender for Cloud connectors.',
+        source: '<a href="https://www.g2.com/products/sprinto-inc/reviews" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Reviews</a> (Dec 9, 2026)',
+        badge: 'Verified'
+      },
+      {
+        category: 'Sentiment',
+        dimension: 'Overall Reviewer Trajectory',
+        year1: 'Strong overall G2 rating across 1,690+ reviews driven by fast first-audit speed.',
+        year2: 'Polarized multi-year sentiment: happy multi-framework users stay at 4.5–5.0/5, while frustrated renewing accounts post 0.5/5 to 1.5/5 downgrades.',
+        source: '<a href="https://www.g2.com/products/sprinto-inc/reviews?qs=pros-and-cons" target="_blank" rel="noopener noreferrer" class="text-brand underline">G2 Pros &amp; Cons</a> (Dec 9, 2026)',
+        badge: 'Verified'
+      }
+    ];
+
+    const G2_DATA = {
+      cons: {
+        title: 'Top G2 Complaint Themes by Verified Review Mentions (1,690+ Total Reviews)',
+        explanation: 'What this chart shows: Across Sprinto’s verified G2 review summary, the most frequently tagged friction points are rigid workflows / limited customization (39 mentions), clunky UI navigation (29 mentions), integration gaps and sync delays (24 mentions), pricing/renewal step-ups (18 mentions), and post-audit support responsiveness (14 mentions).',
+        insight: '<strong class="text-brand">Business Insight:</strong> While complaint counts are small relative to 1,690+ reviews, they cluster around scaling pain points—rigid controls, missing Microsoft enterprise integrations, and post-renewal support—that disproportionately affect higher-ACV renewing accounts.',
+        items: [
+          { label: 'Rigid / Limited Customization', count: 39 },
+          { label: 'Clunky UI / Navigation Friction', count: 29 },
+          { label: 'Integration Gaps & Sync Delays', count: 24 },
+          { label: 'Pricing & Renewal Step-Ups', count: 18 },
+          { label: 'Post-Audit Support Responsiveness', count: 14 }
+        ]
+      },
+      pros: {
+        title: 'Top G2 Praise Themes by Verified Review Mentions (1,690+ Total Reviews)',
+        explanation: 'What this chart shows: Sprinto’s highest-volume verified praise centers on responsive support and guidance (151 mentions), ease of compliance management (118 mentions), automated evidence collection (94 mentions), smooth onboarding (76 mentions), and multi-framework control mapping (52 mentions).',
+        insight: '<strong class="text-brand">Business Insight:</strong> Sprinto’s core product strength—automated evidence collection and helpful onboarding specialists—is a proven competitive advantage. Extending that same support quality into Year 2 directly protects renewal rates.',
+        items: [
+          { label: 'Responsive Support & Guidance', count: 151 },
+          { label: 'Ease of Compliance Management', count: 118 },
+          { label: 'Automated Evidence Collection', count: 94 },
+          { label: 'Smooth First-Audit Onboarding', count: 76 },
+          { label: 'Multi-Framework Control Mapping', count: 52 }
+        ]
+      }
+    };
+
+    const ROADMAP_ITEMS = [
+      {
+        phase: 'Days 1–30',
+        deliverable: 'Launch 14-person Bengaluru US-overlap support shift (6:30 PM – 3:30 AM IST = 8:00 AM – 5:00 PM EST / 9:00 AM – 6:00 PM EDT)',
+        owner: 'Customer Success',
+        gate: '≤ 2-hour first response during US business hours ($220K/yr model budget)'
+      },
+      {
+        phase: 'Days 1–30',
+        deliverable: 'Institute Director/VP executive sponsor assignment within 24 hours for any renewing customer logging ≥2 unresolved high-priority tickets',
+        owner: 'Customer Success',
+        gate: '100% executive escalation ownership prior to renewal window'
+      },
+      {
+        phase: 'Days 31–60',
+        deliverable: 'Ship self-healing Dr. Sprinto background daemon with automated employee Slack/Teams heartbeat reminders',
+        owner: 'Engineering',
+        gate: 'Eliminate manual IT admin agent restarts cited in G2 reviews'
+      },
+      {
+        phase: 'Days 31–60',
+        deliverable: 'Release native API connectors for Microsoft Sentinel and Microsoft Defender for Cloud',
+        owner: 'Engineering',
+        gate: 'Close top Microsoft security stack gaps flagged by multi-year users'
+      },
+      {
+        phase: 'Days 61–90',
+        deliverable: 'Roll out mandatory T-60 Day Pre-Renewal Audit Readiness Reviews and written 7% base renewal price caps for early renewals',
+        owner: 'Revenue & RevOps',
+        gate: 'Predictable renewal pricing & proactive expansion planning'
+      },
+      {
+        phase: 'Days 61–90',
+        deliverable: 'Introduce 30% bundle credit on second frameworks (ISO 27001, GDPR, HIPAA, ISO 42001) at renewal',
+        owner: 'Revenue & RevOps',
+        gate: 'Lift cohort NDR from 104.0% baseline toward 118.0% Base Case target'
+      }
+    ];
+
+    const IMPACT_SCENARIOS = {
+      conservative: {
+        name: 'Conservative (+5 pts NDR)',
+        retentionPct: 88.0,
+        expansionPct: 21.0,
+        ndrPct: 109.0,
+        retainedArrM: 12.76,
+        churnedArrM: 1.74,
+        expansionArrM: 3.045,
+        endingArrM: 15.805,
+        incArrM: 0.725,
+        incArrDollars: 725000,
+        incArrInrCr: 6.1,
+        incGpDollars: 616250,
+        netBenefitDollars: 396250,
+        netBenefitLabel: '+$396K',
+        gpCostMultiple: '2.80x',
+        netRoiMultiple: '1.80x',
+        explanation: 'What this chart shows: In the Conservative model assumption, Gross Retention rises from 85.0% to 88.0% (-$1.74M churn) and Expansion rises from 19.0% to 21.0% (+$3.045M), lifting NDR to 109.0% and Ending ARR to $15.81M (+$725,000 vs. baseline). At an 85% gross margin, incremental gross profit is $616,250—yielding +$396,250 net benefit after the $220,000 support pod cost.'
+      },
+      base: {
+        name: 'Base Case (+14 pts NDR)',
+        retentionPct: 92.0,
+        expansionPct: 26.0,
+        ndrPct: 118.0,
+        retainedArrM: 13.34,
+        churnedArrM: 1.16,
+        expansionArrM: 3.77,
+        endingArrM: 17.11,
+        incArrM: 2.03,
+        incArrDollars: 2030000,
+        incArrInrCr: 17.1,
+        incGpDollars: 1725500,
+        netBenefitDollars: 1505500,
+        netBenefitLabel: '+$1.51M',
+        gpCostMultiple: '7.84x',
+        netRoiMultiple: '6.84x',
+        explanation: 'What this chart shows: In the Base Case model assumption, Gross Retention improves from 85.0% to 92.0% (-$1.16M churn) and Expansion rises from 19.0% to 26.0% (+$3.77M), lifting NDR to 118.0% and Ending ARR to $17.11M (+$2,030,000 vs. baseline). At an 85% gross margin, incremental gross profit is $1,725,500—yielding +$1,505,500 net benefit after the $220,000 pod cost.'
+      },
+      upside: {
+        name: 'Upside (+20 pts NDR)',
+        retentionPct: 94.0,
+        expansionPct: 30.0,
+        ndrPct: 124.0,
+        retainedArrM: 13.63,
+        churnedArrM: 0.87,
+        expansionArrM: 4.35,
+        endingArrM: 17.98,
+        incArrM: 2.90,
+        incArrDollars: 2900000,
+        incArrInrCr: 24.4,
+        incGpDollars: 2465000,
+        netBenefitDollars: 2245000,
+        netBenefitLabel: '+$2.25M',
+        gpCostMultiple: '11.20x',
+        netRoiMultiple: '10.20x',
+        explanation: 'What this chart shows: In the Upside model assumption, Gross Retention reaches 94.0% (-$0.87M churn) and Expansion reaches 30.0% (+$4.35M), lifting NDR to 124.0% and Ending ARR to $17.98M (+$2,900,000 vs. baseline). At an 85% gross margin, incremental gross profit is $2,465,000—yielding +$2,245,000 net benefit after the $220,000 pod cost.'
+      }
+    };
+
+    // =========================================================================
+    // 2. TOOLTIP HELPER FUNCTIONS
+    // =========================================================================
+    function showTooltip(evt, html) {
+      const tip = document.getElementById('chart-tooltip');
+      if (!tip) return;
+      tip.innerHTML = html;
+      tip.style.opacity = '1';
+      const x = Math.min(evt.clientX + 12, window.innerWidth - 255);
+      const y = Math.max(evt.clientY - 40, 10);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+
+    function hideTooltip() {
+      const tip = document.getElementById('chart-tooltip');
+      if (tip) tip.style.opacity = '0';
+    }
+
+    // =========================================================================
+    // 3. SECTION 9: FINANCIAL BAR CHART & TABLE
+    // =========================================================================
+    function setFinancialEntity(entity) {
+      currentEntity = entity;
+      const btnIndia = document.getElementById('btn-entity-india');
+      const btnCons = document.getElementById('btn-entity-consolidated');
+      if (entity === 'india') {
+        btnIndia.className = 'px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        btnCons.className = 'px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+      } else {
+        btnCons.className = 'px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        btnIndia.className = 'px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+      }
+      renderFinancialSection();
+    }
+
+    function renderFinancialSection() {
+      const data = FINANCIAL_DATA[currentEntity];
+      document.getElementById('fin-chart-title').textContent = data.title;
+      document.getElementById('fin-chart-subtitle').innerHTML = data.subtitle;
+      document.getElementById('fin-chart-explanation').textContent = data.explanation;
+      document.getElementById('fin-chart-insight').innerHTML = data.insight;
+
+      // Render SVG Grouped Bar Chart
+      const maxVal = Math.max(...data.bars.map(b => Math.max(b.fy24, b.fy25))) * 1.18;
+      const width = 760;
+      const height = 270;
+      const padLeft = 56;
+      const padRight = 24;
+      const padTop = 26;
+      const padBottom = 46;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const groupW = plotW / data.bars.length;
+      const barW = Math.min(48, groupW * 0.28);
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto" role="img" aria-label="${data.title}">`;
+
+      // Horizontal gridlines
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxVal / 4) * i;
+        const y = padTop + plotH - (val / maxVal) * plotH;
+        svg += `<line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#E5E7EB" stroke-width="1" />`;
+        svg += `<text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" fill="#6B7280" font-size="11">₹${Math.round(val)}</text>`;
+      }
+
+      // Grouped bars
+      data.bars.forEach((b, idx) => {
+        const cx = padLeft + groupW * idx + groupW / 2;
+        const h24 = (b.fy24 / maxVal) * plotH;
+        const h25 = (b.fy25 / maxVal) * plotH;
+        const y24 = padTop + plotH - h24;
+        const y25 = padTop + plotH - h25;
+
+        if (b.fy24Missing) {
+          svg += `<text x="${cx - barW / 2 - 4}" y="${padTop + plotH - 8}" text-anchor="middle" fill="#6B7280" font-size="10">N/A</text>`;
+        } else {
+          svg += `<rect x="${cx - barW - 4}" y="${y24}" width="${barW}" height="${h24}" rx="3" fill="#D1D5DB"
+            onmousemove="showTooltip(event, '<strong>${b.label} (FY24)</strong><br/>₹${b.fy24.toFixed(1)} Cr')"
+            onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-85" />`;
+          svg += `<text x="${cx - barW / 2 - 4}" y="${y24 - 6}" text-anchor="middle" fill="#4B5563" font-size="11" font-weight="600">₹${b.fy24.toFixed(1)}</text>`;
+        }
+
+        svg += `<rect x="${cx + 4}" y="${y25}" width="${barW}" height="${h25}" rx="3" fill="#0C7B75"
+          onmousemove="showTooltip(event, '<strong>${b.label} (FY25)</strong><br/>₹${b.fy25.toFixed(1)} Cr')"
+          onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-90" />`;
+        svg += `<text x="${cx + barW / 2 + 4}" y="${y25 - 6}" text-anchor="middle" fill="#0C7B75" font-size="11" font-weight="700">₹${b.fy25.toFixed(1)}</text>`;
+
+        svg += `<text x="${cx}" y="${height - 14}" text-anchor="middle" fill="#111827" font-size="12" font-weight="600">${b.label}</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('fin-chart-container').innerHTML = svg;
+
+      // Render Table
+      const tbody = document.getElementById('fin-table-body');
+      tbody.innerHTML = data.rows.map(r => `
+        <tr>
+          <td class="py-3 px-4 font-medium text-gray-900">${r.metric}</td>
+          <td class="py-3 px-4 text-right text-gray-600">${r.fy24}</td>
+          <td class="py-3 px-4 text-right font-semibold text-gray-900">${r.fy25}</td>
+          <td class="py-3 px-4 text-right font-semibold text-brand">${r.change}</td>
+          <td class="py-3 px-4 text-xs text-gray-600">${r.takeaway}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. SECTION 10: PRICING BENCHMARKS & ILLUSTRATIVE TARGET MIX
+    // =========================================================================
+    function setSection10View(view) {
+      currentSection10View = view;
+      const btnP = document.getElementById('mix-btn-pricing');
+      const btnS = document.getElementById('mix-btn-scenario');
+      if (view === 'pricing') {
+        btnP.className = 'px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        btnS.className = 'px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+      } else {
+        btnS.className = 'px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        btnP.className = 'px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+      }
+      renderSection10Visual();
+    }
+
+    function renderSection10Visual() {
+      const container = document.getElementById('section10-visual-container');
+      const titleEl = document.getElementById('pricing-chart-title');
+      const badgeEl = document.getElementById('pricing-chart-badge');
+      const subEl = document.getElementById('pricing-chart-subtitle');
+      const expEl = document.getElementById('section10-explanation');
+      const insEl = document.getElementById('section10-insight');
+
+      if (currentSection10View === 'pricing') {
+        titleEl.textContent = 'Published AWS List Pricing vs. Vendr Contract Benchmarks ($ USD / Year)';
+        badgeEl.textContent = 'Verified + Secondary Source';
+        badgeEl.className = 'px-2 py-0.5 text-[11px] font-semibold bg-brand-light text-brand border border-brand-border rounded';
+        subEl.innerHTML = 'Sources: <a href="https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam" target="_blank" rel="noopener noreferrer" class="text-brand underline">AWS Marketplace</a>, <a href="https://www.vendr.com/marketplace/sprinto" target="_blank" rel="noopener noreferrer" class="text-brand underline">Vendr</a>, and <a href="https://scrutineer.ai/blog/sprinto-pricing" target="_blank" rel="noopener noreferrer" class="text-brand underline">Scrutineer</a> (Accessed Dec 9, 2026)';
+        expEl.textContent = 'What this chart shows: Public AWS Marketplace pricing starts at $7,500/yr for the Starter base platform (up to 100 employees) plus $2,000/yr per compliance framework ($9,500/yr for 1 framework). Across tracked buyer contracts, Vendr reports a median deal size of $15,000/yr (observed range $13,167–$16,000/yr), closely matching a 4-framework AWS list configuration ($15,500/yr).';
+        insEl.innerHTML = '<strong class="text-brand">Business Insight:</strong> Comparing AWS entry list pricing ($9,500) to Vendr’s median deal ($15,000) shows why multi-framework buyers pay more than single-framework startups. Offering structured renewal bundles helps customers add a second or third framework without sticker shock.';
+
+        const maxVal = 18000;
+        const width = 760;
+        const rowH = 42;
+        const height = PRICING_BENCHMARKS.length * rowH + 24;
+        const labelW = 245;
+        const barAreaW = width - labelW - 95;
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto" role="img" aria-label="Sprinto Pricing Benchmarks">`;
+        PRICING_BENCHMARKS.forEach((item, i) => {
+          const y = 12 + i * rowH;
+          const bw = (item.value / maxVal) * barAreaW;
+          const fill = item.badge === 'Verified' ? '#0C7B75' : '#4B5563';
+          svg += `<text x="${labelW - 10}" y="${y + 18}" text-anchor="end" fill="#111827" font-size="12" font-weight="500">${item.label}</text>`;
+          svg += `<rect x="${labelW}" y="${y + 4}" width="${bw}" height="22" rx="3" fill="${fill}"
+            onmousemove="showTooltip(event, '<strong>${item.label}</strong><br/>$${item.value.toLocaleString()}/yr (${item.badge})<br/>${item.note}')"
+            onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-90" />`;
+          svg += `<text x="${labelW + bw + 8}" y="${y + 19}" fill="#111827" font-size="12" font-weight="700">$${item.value.toLocaleString()}/yr</text>`;
+        });
+        svg += `</svg>`;
+        container.innerHTML = svg;
+      } else {
+        titleEl.textContent = 'Illustrative Management Scenario: Target Renewal Revenue Mix (% Share)';
+        badgeEl.textContent = 'Model Assumption';
+        badgeEl.className = 'px-2 py-0.5 text-[11px] font-semibold bg-gray-200 text-gray-800 rounded';
+        subEl.innerHTML = 'Illustrative management scenario (Manoj Kumar G, Dec 9, 2026) — Sprinto does not disclose actual product revenue splits.';
+        expEl.textContent = 'What this chart shows: Because Sprinto does not publicly report revenue by product line, this chart illustrates a proposed target renewal mix where 55% comes from multi-framework core subscriptions (SOC 2 + ISO 27001 / GDPR), 20% from ISO/IEC 42001 AI governance add-ons, 15% from Vendor Risk & Trust Center modules, and 10% from dedicated US-hours SLA packages.';
+        insEl.innerHTML = '<strong class="text-brand">Business Insight:</strong> Shifting renewals from single-framework plans toward bundled frameworks and AI governance add-ons increases expansion ARR without raising customer acquisition costs.';
+
+        // Render SVG Donut + Legend
+        const size = 210;
+        const cx = size / 2;
+        const cy = size / 2;
+        const r = 74;
+        const circumference = 2 * Math.PI * r;
+        let offset = 0;
+
+        let circles = '';
+        TARGET_SCENARIO_MIX.forEach(seg => {
+          const dash = (seg.pct / 100) * circumference;
+          circles += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="${seg.color}" stroke-width="28"
+            stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}"
+            transform="rotate(-90 ${cx} ${cy})"
+            onmousemove="showTooltip(event, '<strong>${seg.label}</strong><br/>Target Share: ${seg.pct}% (Model Assumption)')"
+            onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-90" />`;
+          offset += dash;
+        });
+
+        const legendHtml = TARGET_SCENARIO_MIX.map(seg => `
+          <div class="flex items-center justify-between py-2 border-b border-gray-100 last:border-b-0 text-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-sm shrink-0" style="background-color: ${seg.color}"></span>
+              <span class="text-gray-800 font-medium">${seg.label}</span>
+            </div>
+            <span class="font-bold text-gray-900 ml-3">${seg.pct}%</span>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10 py-2">
+            <div class="relative shrink-0">
+              <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Illustrative Target Renewal Mix Donut Chart">
+                ${circles}
+                <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">100%</text>
+                <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#6B7280" font-size="10">Target Mix</text>
+              </svg>
+            </div>
+            <div class="w-full flex-1">${legendHtml}</div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. SECTION 10 MATRIX TABLE FILTER & SEARCH
+    // =========================================================================
+    function renderMatrixTable() {
+      const cat = document.getElementById('matrix-category-filter').value;
+      const query = document.getElementById('matrix-search-input').value.trim().toLowerCase();
+      const filtered = MATRIX_ROWS.filter(r => {
+        const matchesCat = cat === 'all' || r.category === cat;
+        const text = `${r.dimension} ${r.year1} ${r.year2}`.toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const tbody = document.getElementById('matrix-table-body');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 px-4 text-center text-gray-500 text-sm">No matching rows found for your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="align-top">
+          <td class="py-3.5 px-4 font-semibold text-gray-900">
+            <span class="block text-[11px] font-medium text-brand mb-0.5">${r.category}</span>
+            ${r.dimension}
+          </td>
+          <td class="py-3.5 px-4 text-gray-700">${r.year1}</td>
+          <td class="py-3.5 px-4 text-gray-800">${r.year2}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-600">
+            <div>${r.source}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-semibold bg-brand-light text-brand border border-brand-border rounded">${r.badge}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. SECTION 11: VERIFIED G2 THEME CHART
+    // =========================================================================
+    function setG2Mode(mode) {
+      currentG2Mode = mode;
+      const btnCons = document.getElementById('g2-btn-cons');
+      const btnPros = document.getElementById('g2-btn-pros');
+      if (mode === 'cons') {
+        btnCons.className = 'px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        btnPros.className = 'px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+      } else {
+        btnPros.className = 'px-3 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        btnCons.className = 'px-3 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+      }
+      renderG2Chart();
+    }
+
+    function renderG2Chart() {
+      const dataset = G2_DATA[currentG2Mode];
+      document.getElementById('g2-chart-title').textContent = dataset.title;
+      document.getElementById('g2-chart-explanation').textContent = dataset.explanation;
+      document.getElementById('g2-chart-insight').innerHTML = dataset.insight;
+
+      const maxCount = Math.max(...dataset.items.map(i => i.count)) * 1.18;
+      const width = 760;
+      const rowH = 42;
+      const height = dataset.items.length * rowH + 20;
+      const labelW = 240;
+      const barAreaW = width - labelW - 95;
+      const barColor = currentG2Mode === 'cons' ? '#374151' : '#0C7B75';
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto" role="img" aria-label="${dataset.title}">`;
+      dataset.items.forEach((item, idx) => {
+        const y = 10 + idx * rowH;
+        const bw = (item.count / maxCount) * barAreaW;
+        svg += `<text x="${labelW - 10}" y="${y + 18}" text-anchor="end" fill="#111827" font-size="12" font-weight="500">${item.label}</text>`;
+        svg += `<rect x="${labelW}" y="${y + 4}" width="${bw}" height="22" rx="3" fill="${barColor}"
+          onmousemove="showTooltip(event, '<strong>${item.label}</strong><br/>${item.count} verified G2 review mentions')"
+          onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-90" />`;
+        svg += `<text x="${labelW + bw + 8}" y="${y + 19}" fill="#111827" font-size="12" font-weight="700">${item.count} mentions</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('g2-chart-container').innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 7. SECTION 14: 90-DAY ROADMAP TABLE FILTER
+    // =========================================================================
+    function renderRoadmapTable() {
+      const phase = document.getElementById('roadmap-phase-filter').value;
+      const owner = document.getElementById('roadmap-owner-filter').value;
+      const filtered = ROADMAP_ITEMS.filter(item => {
+        const matchPhase = phase === 'all' || item.phase === phase;
+        const matchOwner = owner === 'all' || item.owner === owner;
+        return matchPhase && matchOwner;
+      });
+
+      const tbody = document.getElementById('roadmap-table-body');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 px-4 text-center text-gray-500 text-sm">No action items match the selected filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="align-top">
+          <td class="py-3 px-4 font-semibold text-brand whitespace-nowrap">${item.phase}</td>
+          <td class="py-3 px-4 text-gray-800">${item.deliverable}</td>
+          <td class="py-3 px-4 font-medium text-gray-700 whitespace-nowrap">${item.owner}</td>
+          <td class="py-3 px-4 text-xs text-gray-600">${item.gate}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. SECTION 15: COHORT SCENARIO SIMULATOR & IMPACT CHART
+    // =========================================================================
+    function setImpactScenario(scenKey) {
+      currentImpactScenario = scenKey;
+      ['conservative', 'base', 'upside'].forEach(key => {
+        const btn = document.getElementById(`scen-btn-${key}`);
+        if (key === scenKey) {
+          btn.className = 'px-2.5 py-1.5 rounded-md font-semibold bg-brand text-white transition-colors';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-md font-medium text-gray-700 hover:text-gray-900 transition-colors';
+        }
+      });
+      renderImpactSection();
+    }
+
+    function renderImpactSection() {
+      const s = IMPACT_SCENARIOS[currentImpactScenario];
+      const retDiff = (s.retentionPct - 85.0).toFixed(1);
+      const ndrDiff = (s.ndrPct - 104.0).toFixed(1);
+
+      document.getElementById('scen-kpi-retention').textContent = `${s.retentionPct.toFixed(1)}%`;
+      document.getElementById('scen-kpi-retention-diff').textContent = `+${retDiff} pts vs. 85.0% baseline`;
+      document.getElementById('scen-kpi-ndr').textContent = `${s.ndrPct.toFixed(1)}%`;
+      document.getElementById('scen-kpi-ndr-diff').textContent = `+${ndrDiff} pts vs. 104.0% baseline`;
+      document.getElementById('scen-kpi-arr').textContent = `+$${s.incArrM.toFixed(2)}M`;
+      document.getElementById('scen-kpi-arr-inr').textContent = `+$${s.incArrDollars.toLocaleString()} (~₹${s.incArrInrCr.toFixed(1)} Cr)`;
+      document.getElementById('scen-kpi-roi').textContent = s.netBenefitLabel;
+      document.getElementById('scen-kpi-profit').textContent = `${s.gpCostMultiple} GP/Cost (${s.netRoiMultiple} Net ROI)`;
+
+      document.getElementById('impact-chart-title').textContent = `1,000-Customer Cohort Simulation: Assumed Baseline vs. ${s.name} ($ Millions)`;
+      document.getElementById('impact-chart-explanation').textContent = s.explanation;
+      document.getElementById('impact-col-header').textContent = s.name;
+
+      // Render Grouped Bar Chart for Cohort ARR Components
+      const metrics = [
+        { label: 'Retained Base ARR', base: 12.325, target: s.retainedArrM },
+        { label: 'Expansion ARR', base: 2.755, target: s.expansionArrM },
+        { label: 'Ending Cohort ARR', base: 15.080, target: s.endingArrM }
+      ];
+      const maxVal = 20.0;
+      const width = 760;
+      const height = 260;
+      const padLeft = 56;
+      const padRight = 24;
+      const padTop = 26;
+      const padBottom = 46;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const groupW = plotW / metrics.length;
+      const barW = 48;
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto" role="img" aria-label="Cohort ARR Simulation Chart">`;
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxVal / 4) * i;
+        const y = padTop + plotH - (val / maxVal) * plotH;
+        svg += `<line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#E5E7EB" stroke-width="1" />`;
+        svg += `<text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" fill="#6B7280" font-size="11">$${val.toFixed(0)}M</text>`;
+      }
+
+      metrics.forEach((m, idx) => {
+        const cx = padLeft + groupW * idx + groupW / 2;
+        const hBase = (m.base / maxVal) * plotH;
+        const hTarg = (m.target / maxVal) * plotH;
+        const yBase = padTop + plotH - hBase;
+        const yTarg = padTop + plotH - hTarg;
+
+        svg += `<rect x="${cx - barW - 4}" y="${yBase}" width="${barW}" height="${hBase}" rx="3" fill="#D1D5DB"
+          onmousemove="showTooltip(event, '<strong>${m.label} (Baseline)</strong><br/>$${m.base.toFixed(2)}M')"
+          onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-85" />`;
+        svg += `<text x="${cx - barW / 2 - 4}" y="${yBase - 6}" text-anchor="middle" fill="#4B5563" font-size="11" font-weight="600">$${m.base.toFixed(2)}M</text>`;
+
+        svg += `<rect x="${cx + 4}" y="${yTarg}" width="${barW}" height="${hTarg}" rx="3" fill="#0C7B75"
+          onmousemove="showTooltip(event, '<strong>${m.label} (${s.name})</strong><br/>$${m.target.toFixed(2)}M')"
+          onmouseleave="hideTooltip()" class="cursor-pointer hover:opacity-90" />`;
+        svg += `<text x="${cx + barW / 2 + 4}" y="${yTarg - 6}" text-anchor="middle" fill="#0C7B75" font-size="11" font-weight="700">$${m.target.toFixed(2)}M</text>`;
+
+        svg += `<text x="${cx}" y="${height - 14}" text-anchor="middle" fill="#111827" font-size="12" font-weight="600">${m.label}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('impact-chart-container').innerHTML = svg;
+
+      // Render Cohort Impact Table
+      const tableRows = [
+        {
+          item: 'Starting Renewing ARR (1,000 accounts × $14,500)',
+          base: '$14,500,000',
+          target: '$14,500,000',
+          variance: '$0',
+          formula: 'Model Assumption: 1,000 accounts × $14,500 ACV'
+        },
+        {
+          item: 'Gross Logo Retention Rate',
+          base: '85.0%',
+          target: `${s.retentionPct.toFixed(1)}%`,
+          variance: `+${retDiff}% pts`,
+          formula: '100% − Churned Logo Rate'
+        },
+        {
+          item: 'Retained Base ARR',
+          base: '$12,325,000',
+          target: `$${(s.retainedArrM * 1000000).toLocaleString()}`,
+          variance: `+$${((s.retainedArrM - 12.325) * 1000000).toLocaleString()}`,
+          formula: 'Starting ARR × Gross Retention (%)'
+        },
+        {
+          item: 'Expansion ARR (+Multi-Framework Attach)',
+          base: '$2,755,000 (+19.0%)',
+          target: `$${(s.expansionArrM * 1000000).toLocaleString()} (+${s.expansionPct.toFixed(1)}%)`,
+          variance: `+$${((s.expansionArrM - 2.755) * 1000000).toLocaleString()}`,
+          formula: 'Starting ARR × Expansion Rate (%)'
+        },
+        {
+          item: 'Net Dollar Retention (NDR)',
+          base: '104.0%',
+          target: `${s.ndrPct.toFixed(1)}%`,
+          variance: `+${ndrDiff}% pts`,
+          formula: 'Gross Retention (%) + Expansion Rate (%)'
+        },
+        {
+          item: 'Ending Cohort ARR',
+          base: '$15,080,000',
+          target: `$${(s.endingArrM * 1000000).toLocaleString()}`,
+          variance: `+$${s.incArrDollars.toLocaleString()}`,
+          formula: 'Retained Base ARR + Expansion ARR'
+        },
+        {
+          item: 'Incremental Gross Profit (at 85.0% Gross Margin)',
+          base: '$0 (Baseline)',
+          target: `+$${s.incGpDollars.toLocaleString()}`,
+          variance: `+$${s.incGpDollars.toLocaleString()}`,
+          formula: 'Incremental ARR × 85.0% Assumed Gross Margin'
+        },
+        {
+          item: 'Annual US-Overlap Support Pod Cost',
+          base: '$0',
+          target: '($220,000)',
+          variance: '($220,000)',
+          formula: 'Model Assumption: 14 Bengaluru specialists on EST/EDT shift'
+        },
+        {
+          item: 'Net Annual Gross Profit Benefit (After Pod Cost)',
+          base: '$0',
+          target: `+$${s.netBenefitDollars.toLocaleString()}`,
+          variance: `${s.gpCostMultiple} GP/Cost (${s.netRoiMultiple} Net ROI)`,
+          formula: 'Incremental Gross Profit − $220,000 Support Pod Cost'
+        }
+      ];
+
+      document.getElementById('impact-table-body').innerHTML = tableRows.map((r, i) => `
+        <tr class="${i >= 5 ? 'bg-gray-50 font-semibold' : ''}">
+          <td class="py-3 px-4 text-gray-900">${r.item}</td>
+          <td class="py-3 px-4 text-right text-gray-600">${r.base}</td>
+          <td class="py-3 px-4 text-right text-brand font-semibold">${r.target}</td>
+          <td class="py-3 px-4 text-right text-gray-900">${r.variance}</td>
+          <td class="py-3 px-4 text-xs font-normal text-gray-600">${r.formula}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZE ALL INTERACTIVE VISUALS ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFinancialSection();
+      renderSection10Visual();
+      renderMatrixTable();
+      renderG2Chart();
+      renderRoadmapTable();
+      renderImpactSection();
+    });
+  </script>
+</body>
+</html>
